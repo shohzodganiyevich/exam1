@@ -1,0 +1,123 @@
+1) js data typelarini sanabering ?
+Javob:2 xil : Primitive va Non-Primitive(Reference). Primitivelar: string, symbol, number, bigint, null, undefined, boolean.
+Non-Primitive: Obyekt. Array va funksiya ham referencega kiradi.
+
+
+2) bir biriga o'xshash data typelarni farqlari?
+Javob: number va bigint number 2^53-1 gacha limitga ega bigintda limit mavjud emas. 
+null va undefined -> undefined bu yo'q narsaning borligi, null bu bor narsaning yo'qligi
+
+3) "and" ning vazifasi?
+Javob: Birinchi falseni qaytaradi yoki oxirgi trueni qaytaradi.
+
+4) "or" ning vazifasi?
+Javob: Birinchi trueni qaytaradi yoki oxirgi falseni qaytaradi.
+
+5) qanday looplarni bilasiz va +/-lari (misollari bilan)?
+Javob: for, while, do while. whileda shartni birinchi tekshiradi agar to'g'ri bo'lsa loop aylanib boshlaydi. 
+do whileda esa loopni ichiga kiradi keyin shartni tekshiradi. Amma eng kop for loop ishlatiladi.
+M: for(let i=1;i<15;i++){
+    console.log(i);
+}
+Bu 1 dan 14 gacha sonlarni ekranga chqaradi.
+
+let j=1
+while(j<15){
+    console.log(j);
+    j++;
+} 
+Bu ham 1 dan 14 gacha sonlarni ekranga chqaradi.
+let a=1
+do {
+    console.log(a);
+} while (a<15);
+Bu ham 1 dan 14 gacha sonlarni ekranga chqaradi.
+Eng ko'pi for ishlatiladi. Chunki u loopda hamma qilinadigan ish bir qatorga yoziladi.
+
+6) this nima?
+Javob:this bu hozirgiz ishlayotgan kodda qaysi qiymat olishni bildiradi.
+
+7) "scope" nima va qaerda qanday ishlaydi?
+Javob:Scope global scope va function scope turlarga bo'linadi. var global scopeda ishlaydi. const bilan let esa function scopega kiradi.
+
+8) funkisya yaratishning turlari va farqlari (misollari bilan)?
+Javob: Funksiya yaratishning 20tadan ortiq turi bor. Ko'p ishlatiladiganlari: declaration function, anonymus function, arrow function, IIFE
+declaration functionni yaratilgandan oldin ham ishlatsa bo'ladi.this kalit so'zi esa declaration functionda ishlaydi. Qolganlarida esa ishlamaydi.
+
+9) "call", "apply" va "bind" nima va qanday ishlatiladi?
+Javob: call, apply, bind this bilan birga ishlatiladi.
+Chiqaryotganda call ga string beriladi, applyga array beriladi.
+
+10) OOP nima va nega kerak?
+Javob:OOP -> oriented object programming dasturga yo'naltrilgan obyekt degani. Dasturda kodlar qisqartrish uchun ishlatiladi.
+
+11) "class" nega kerak?
+Javob:Methodlarni jamlash uchun va o'sha methodlarni ishlatilgan payt classdan birinchi navbatda obyekt olish kerak bo'ladi.
+
+12) OOP da neshta va qanday prinsiplar mavjud, xar birini to'liq tushuntiribering
+Javob:OOPda 4 ta prinsipi bor, Polifirmizm, Inherenz, Abstraktsiya, Enkopsulatsiya. Enkopsulatsiya -> Bu faqat class ichida ishlata olish va tashqariga to'g'ridan to'g'ri chiqarib bo'lmaydi.
+Inherenz -> Bu meros olish, Polifirmizm -> bu methodlarni ishlatish. Abstraktsiya ko'proq TSga ishlatiladi.
+
+13) OOP dan boshqa yana qanday dasturlashni bilasiz va ularning farqlari?
+Javob:function dasturlash mavjud.
+
+14) OOP superning vazifasi va qanday ishlatilishi (misollar bilan)?
+Javob:Meros olganda eski yaratilgan o'zgaruvchilarni chaqiriladi.
+
+15) Map va Set ni to'liq tushuntiribering?
+Javob: Map bu -> kalit so'zi va uning qiymatidan tashkil topgan bo'ladi. Kalit so'zi bo'yicha unikal bo'ladi. Setda esa ma'lumotlar jamlangan bo'ladi u ham unikal bo'ladi.
+
+16) Map va WeakMap?
+Javob: WeakMapda Kalit qiymati faqat obyekt bo'ladi. Bunda Gorbach collector bo'ladi.
+
+17) Set va WeakSet?
+Javob: Setda ham hamma qiymat obyekt bo'ladi. Bunda ham Gorbach collector bo'ladi.
+
+18) JS kodni qanday o'qiydi (fazalar va ketma keltiklarni tushuntiring)?
+Javob: js faylda 1ta global exzukution content bo'ladi. va u 2 xil fazaga bo'linadi. 1-faza creation faza bo'ladi. u yerda varlar declaration functionlar, undefined bo'lib saqlanadi.
+va exzukution fazada esa funkisyalar looplar run bo'lib boshlaydi.
+
+19) "promise" nima va qandy yoziladi?
+Javob:promise bu vada degani. API bilan ishlatilganda backendga so'rov yuboradi ma'lumot olib kelaman deb vada beradi. Agar olib kelsa vada qaytaradi yoki xatolikqaytaradi.
+
+20) fetcha "CRUD" yozibering
+Javob:
+
+function getData(){
+    fetch('https://fakestoreapi.com/products')
+    .then((j) => j.json())
+    .then((ij) => console.log(ij));
+}
+
+function createData(malumot){
+    fetch('https://fakestoreapi.com/products',{
+        method:"POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(malumot)
+    })
+}
+function changeData(malumot,soni){
+    fetch(`https://fakestoreapi.com/products${soni}`,{
+        method:"PATCH",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(malumot)
+    })
+}
+function deleteData(soni){
+    fetch(`https://fakestoreapi.com/products${soni}`,{
+        method:"DELETE",
+    })
+}
+21) DOM va BOM bular nima va nega kerak?
+Javob: DOM bu dokument object modul, BOM bu brouzer object modul. DOMda htmldagi elementlarga murojaat qilish. BOM brouzerga murojaat qilish. Yani prompt, alert, confirmlar kiradi. 
+
+22) async await nima va nega kerak ?
+Javob: ansinxron funkisya qilish uchun ishlatiladi. backenddan ma'lumot olib kelish uchun ishlatiladi. backendga zapros ketganda zapros qaytib kelguncha await kalit so'zi orqali jo'zib turish uchun ishlatiladi. 
+
+23) "bubbling" va "capturing" nima va qanday ishlaydi ?
+Javob:3ta div ichma-ich yaratilgan bo'lsa, uchtasiga click funksiya yozganda defolt holatida bubbling turadi, unda oldin eslab qoladi.keyin run qilib boshlandi. capturing vaqtida esa click vaqtida ishlatib ketadi.
+
+24) git va github nima ?
+Javob: Git bu versiyalarni boshqarish tizimi. github -> Dasturchilar jamoa bo'lib ishlaydigan tizim. Yani yig'im degan ma'noni bildiradi.
+
+25) darslarda qanday + yoki - lar bor, batafsil va to'liq tushuntiring (natijaga tasir qilmaydi)
